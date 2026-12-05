@@ -17,9 +17,14 @@ cd $dir
 echo "done"
 
 # move any existing dotfiles in homedir to dotfiles_old directory, then create symlinks from the homedir to any files in the ~/dotfiles directory specified in $files
-for file in $files; do
-    echo "Removing any existing dotfiles from ~ to $olddir"
-    rm -rf ~/.$file
-    echo "Creating symlink to $file in home directory."
-    ln -s $dir/$file ~/.$file
-done
+# for file in $files; do
+#     echo "Removing any existing dotfiles from ~ to $olddir"
+#     rm -rf ~/.$file
+#     echo "Creating symlink to $file in home directory."
+#     ln -s $dir/$file ~/.$file
+# done
+
+# Claude Code user instructions live in ~/.claude, so they need their own link
+echo "Creating symlink to claude/CLAUDE.md in ~/.claude"
+mkdir -p ~/.claude
+ln -sfn $dir/claude/CLAUDE.md ~/.claude/CLAUDE.md
